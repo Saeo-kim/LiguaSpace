@@ -1,0 +1,250 @@
+{
+  "packs": [
+    {
+      "id": "stress-pairs",
+      "title": "헷갈리는 단어 팩 ①",
+      "name": "강세가 바뀌면 뜻이 바뀌는 단어",
+      "level": "TOEIC · 발음",
+      "description": "철자는 같거나 비슷한데 강세 위치에 따라 품사와 뜻이 달라지는 단어 8쌍. 카드로 눈으로 익히고, 발음을 듣고, 마지막에 5문항으로 확인해요.",
+      "cards": [
+        {
+          "id": "resume",
+          "label": "résumé / resume",
+          "hint": "앞에 강세면 '이력서', 뒤에 강세면 '재개하다'.",
+          "variants": [
+            {
+              "spelling": "résumé",
+              "ipa": "/ˈrezəmeɪ/",
+              "pos": "명사",
+              "meaning": "이력서",
+              "example": "Please send your résumé to the hiring manager.",
+              "exampleKo": "채용 담당자에게 이력서를 보내 주세요.",
+              "speak": "résumé"
+            },
+            {
+              "spelling": "resume",
+              "ipa": "/rɪˈzuːm/",
+              "pos": "동사",
+              "meaning": "재개하다, 다시 시작하다",
+              "example": "We will resume the meeting after lunch.",
+              "exampleKo": "점심 식사 후에 회의를 다시 시작하겠습니다.",
+              "speak": "resume"
+            }
+          ]
+        },
+        {
+          "id": "record",
+          "label": "record / record",
+          "hint": "앞에 강세면 명사 '기록', 뒤에 강세면 동사 '기록하다'.",
+          "variants": [
+            {
+              "spelling": "record",
+              "ipa": "/ˈrekərd/",
+              "pos": "명사",
+              "meaning": "기록, 음반",
+              "example": "She broke the world record last year.",
+              "exampleKo": "그녀는 작년에 세계 기록을 깼다.",
+              "speak": "record"
+            },
+            {
+              "spelling": "record",
+              "ipa": "/rɪˈkɔːrd/",
+              "pos": "동사",
+              "meaning": "기록하다, 녹음하다",
+              "example": "I record every new word in a notebook.",
+              "exampleKo": "나는 새 단어를 모두 노트에 기록한다.",
+              "speak": "record"
+            }
+          ]
+        },
+        {
+          "id": "present",
+          "label": "present / present",
+          "hint": "앞에 강세면 '선물·현재', 뒤에 강세면 '제시하다'.",
+          "variants": [
+            {
+              "spelling": "present",
+              "ipa": "/ˈprezənt/",
+              "pos": "명사·형용사",
+              "meaning": "선물, 현재의",
+              "example": "The present arrived in a small box.",
+              "exampleKo": "그 선물은 작은 상자에 담겨 도착했다.",
+              "speak": "present"
+            },
+            {
+              "spelling": "present",
+              "ipa": "/prɪˈzent/",
+              "pos": "동사",
+              "meaning": "제시하다, 발표하다",
+              "example": "She will present her results on Friday.",
+              "exampleKo": "그녀는 금요일에 결과를 발표할 것이다.",
+              "speak": "present"
+            }
+          ]
+        },
+        {
+          "id": "object",
+          "label": "object / object",
+          "hint": "앞에 강세면 '물체·목적어', 뒤에 강세면 '반대하다'.",
+          "variants": [
+            {
+              "spelling": "object",
+              "ipa": "/ˈɑːbdʒekt/",
+              "pos": "명사",
+              "meaning": "물체, 목적, 목적어",
+              "example": "A round object rolled under the desk.",
+              "exampleKo": "둥근 물체가 책상 밑으로 굴러갔다.",
+              "speak": "object"
+            },
+            {
+              "spelling": "object",
+              "ipa": "/əbˈdʒekt/",
+              "pos": "동사",
+              "meaning": "반대하다, 이의를 제기하다",
+              "example": "The neighbors object to the new parking lot.",
+              "exampleKo": "이웃들은 새 주차장에 반대한다.",
+              "speak": "object"
+            }
+          ]
+        },
+        {
+          "id": "contract",
+          "label": "contract / contract",
+          "hint": "앞에 강세면 '계약서', 뒤에 강세면 '줄어들다'.",
+          "variants": [
+            {
+              "spelling": "contract",
+              "ipa": "/ˈkɑːntrækt/",
+              "pos": "명사",
+              "meaning": "계약, 계약서",
+              "example": "Read the contract before you sign it.",
+              "exampleKo": "서명하기 전에 계약서를 읽어 보세요.",
+              "speak": "contract"
+            },
+            {
+              "spelling": "contract",
+              "ipa": "/kənˈtrækt/",
+              "pos": "동사",
+              "meaning": "줄어들다, 수축하다",
+              "example": "Metal contracts when it gets cold.",
+              "exampleKo": "금속은 차가워지면 수축한다.",
+              "speak": "contract"
+            }
+          ]
+        },
+        {
+          "id": "content",
+          "label": "content / content",
+          "hint": "앞에 강세면 '내용', 뒤에 강세면 '만족하는'.",
+          "variants": [
+            {
+              "spelling": "content",
+              "ipa": "/ˈkɑːntent/",
+              "pos": "명사",
+              "meaning": "내용, 콘텐츠",
+              "example": "The content of the report is clear.",
+              "exampleKo": "보고서의 내용은 명확하다.",
+              "speak": "content"
+            },
+            {
+              "spelling": "content",
+              "ipa": "/kənˈtent/",
+              "pos": "형용사",
+              "meaning": "만족하는",
+              "example": "He is content with his simple routine.",
+              "exampleKo": "그는 단순한 일상에 만족한다.",
+              "speak": "content"
+            }
+          ]
+        },
+        {
+          "id": "desert",
+          "label": "desert / dessert",
+          "hint": "강세가 앞이면 '사막', 뒤면 '디저트'. 끝 철자 s가 두 개면 디저트.",
+          "variants": [
+            {
+              "spelling": "desert",
+              "ipa": "/ˈdezərt/",
+              "pos": "명사",
+              "meaning": "사막",
+              "example": "The desert is cold at night.",
+              "exampleKo": "사막은 밤에 춥다.",
+              "speak": "desert"
+            },
+            {
+              "spelling": "dessert",
+              "ipa": "/dɪˈzɜːrt/",
+              "pos": "명사",
+              "meaning": "디저트",
+              "example": "We shared a lemon dessert.",
+              "exampleKo": "우리는 레몬 디저트를 함께 먹었다.",
+              "speak": "dessert"
+            }
+          ]
+        },
+        {
+          "id": "affect",
+          "label": "affect / effect",
+          "hint": "a로 시작하면 보통 동사, e로 시작하면 보통 명사.",
+          "variants": [
+            {
+              "spelling": "affect",
+              "ipa": "/əˈfekt/",
+              "pos": "동사",
+              "meaning": "영향을 주다",
+              "example": "Lack of sleep affects your memory.",
+              "exampleKo": "수면 부족은 기억력에 영향을 준다.",
+              "speak": "affect"
+            },
+            {
+              "spelling": "effect",
+              "ipa": "/ɪˈfekt/",
+              "pos": "명사",
+              "meaning": "결과, 효과",
+              "example": "The new rule had little effect on sales.",
+              "exampleKo": "새 규칙은 매출에 거의 효과가 없었다.",
+              "speak": "effect"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q1",
+          "sentence": "Before the interview, she updated her ___.",
+          "options": ["résumé", "resume"],
+          "answer": 0,
+          "explanation": "이력서는 명사 résumé(/ˈrezəmeɪ/)입니다. resume은 '재개하다'라는 동사예요."
+        },
+        {
+          "id": "q2",
+          "sentence": "We will ___ the meeting after lunch.",
+          "options": ["résumé", "resume"],
+          "answer": 1,
+          "explanation": "회의를 '다시 시작하다'는 동사 resume(/rɪˈzuːm/)입니다."
+        },
+        {
+          "id": "q3",
+          "sentence": "The neighbors ___ to the new parking lot.",
+          "options": ["object (/ˈɑːbdʒekt/) 물체", "object (/əbˈdʒekt/) 반대하다"],
+          "answer": 1,
+          "explanation": "동사 object는 강세가 뒤에 와서 /əbˈdʒekt/. '반대하다'라는 뜻입니다."
+        },
+        {
+          "id": "q4",
+          "sentence": "We shared a lemon ___ after dinner.",
+          "options": ["desert", "dessert"],
+          "answer": 1,
+          "explanation": "디저트는 dessert(/dɪˈzɜːrt/). 사막 desert(/ˈdezərt/)는 강세가 앞에 옵니다."
+        },
+        {
+          "id": "q5",
+          "sentence": "Lack of sleep ___ your memory.",
+          "options": ["affects", "effects"],
+          "answer": 0,
+          "explanation": "영향을 '주다'는 동사 affect. effects는 명사 effect의 복수형입니다."
+        }
+      ]
+    }
+  ]
+}
