@@ -131,7 +131,7 @@ and an `.env.example`; secrets are passed only as environment variables and neve
 
 Two free hosting paths were evaluated:
 
-1. **Oracle Cloud Always Free (Seoul), recommended** — one VM running `docker compose` with the app and PostgreSQL. A card is required for identity verification (no charge), the instance runs continuously and there is no cold start.
+1. **Oracle Cloud Always Free (home region: Japan East/Tokyo), recommended** — one VM running `docker compose` with the app and PostgreSQL. Always Free resources must be created in the tenancy home region; the instance runs continuously and there is no cold start.
 2. **Google Cloud Run + Neon free Postgres** — simpler deployment, but needs a billing account with a card, the database is a separate service in another region, and scale-to-zero delays the first request.
 
 > The earlier Render deployment (`liguaspace.onrender.com`) was retired: the free tier's sleep put
