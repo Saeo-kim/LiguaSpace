@@ -36,5 +36,8 @@ out/
 ### VS Code ###
 .vscode/
 
-# Local database files
-data/
+# Local database files (root ./data only; src/main/resources/data holds app data)
+/data/
+
+# Deployment secrets (see .env.example)
+.env

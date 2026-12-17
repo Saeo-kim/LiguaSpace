@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>헷갈리는 단어 팩 | Lingua Space</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#72866D">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/lingua-space-icon-192.png">
+    <link rel="apple-touch-icon" href="/images/lingua-space-icon-192.png">
+
+    <style>
+        :root {
+            --bg: #F8F8F3;
+            --surface: #FFFFFF;
+            --sage: #72866D;
+            --sage-dark: #4F6149;
+            --sage-light: #E8EDE4;
+            --text: #30372F;
+            --muted: #7E8479;
+            --border: #E3E5DC;
+            --danger: #A65A4B;
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { margin: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, "Malgun Gothic", sans-serif;
+            line-height: 1.55;
+            font-size: 15px;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        button, input { font: inherit; color: inherit; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 18px;
+            background: rgba(248, 248, 243, 0.96);
+            border-bottom: 1px solid var(--border);
+        }
+        .back-link { color: var(--sage-dark); text-decoration: none; font-size: 14px; }
+        .brand { font-weight: 700; font-size: 15px; }
+        .brand span { color: var(--sage); }
+
+        .wrap {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 26px 18px 80px;
+        }
+
+        .eyebrow {
+            color: var(--sage);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+        }
+        h1 { margin: 8px 0 10px; font-size: clamp(26px, 5vw, 34px); letter-spacing: -1px; }
+        .lead { margin: 0; color: var(--muted); font-size: 15px; }
+
+        .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+        .pill {
+            padding: 5px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--sage-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .pack-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
+        .pack-tab {
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .pack-tab.active {
+            border-color: var(--sage);
+            background: var(--sage-light);
+            color: var(--sage-dark);
+            font-weight: 700;
+        }
+
+        /* ---------- card stage ---------- */
+        .stage {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: var(--surface);
+            box-shadow: 0 10px 30px rgba(48, 55, 47, 0.06);
+        }
+
+        .stage-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .card-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--sage-dark);
+            letter-spacing: .3px;
+        }
+        .card-counter { color: var(--muted); font-size: 13px; }
+
+        .progress {
+            height: 5px;
+            margin-bottom: 18px;
+            border-radius: 999px;
+            background: #EDEFE7;
+            overflow: hidden;
+        }
+        .progress > span {
+            display: block;
+            height: 100%;
+            background: var(--sage);
+            border-radius: 999px;
+            transition: width .25s ease;
+        }
+
+        .variants { display: grid; gap: 12px; }
+        @media (min-width: 760px) {
+            .variants { grid-template-columns: 1fr 1fr; }
+        }
+
+        .variant {
+            position: relative;
+            padding: 20px 18px;
+            border: 1px solid var(--sage-light);
+            border-radius: var(--radius);
+            background: #FCFCF9;
+        }
+
+        .spelling { font-size: 30px; font-weight: 700; letter-spacing: -.8px; }
+        .ipa { margin-top: 2px; color: var(--sage); font-size: 15px; font-family: "Consolas", "Courier New", monospace; }
+
+        .meta { display: flex; align-items: center; gap: 8px; margin: 10px 0 8px; }
+        .pos {
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--sage-light);
+            color: var(--sage-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .meaning { font-size: 16px; font-weight: 700; }
+
+        .example { margin: 10px 0 2px; font-size: 14px; }
+        .example-ko { margin: 0; color: var(--muted); font-size: 13px; }
+
+        .speak {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 8px 13px;
+            border: 1px solid var(--sage);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--sage-dark);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .speak:hover { background: var(--sage-light); }
+        .speak[disabled] { opacity: .45; cursor: default; }
+        .speak .wave { font-size: 15px; }
+
+        /* shared speech buttons (/js/speech.js) */
+        .speak-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--sage);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--sage-dark);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 13px;
+            min-height: 36px;
+            cursor: pointer;
+        }
+        .speak-btn:hover { background: var(--sage-light); }
+        .speak-btn:disabled { opacity: .45; cursor: default; }
+        .speak-btn:focus-visible, .speed-toggle:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+        .speak-btn.small { min-height: 30px; padding: 5px 11px; font-size: 12px; }
+        .speak-btn .speak-icon { font-size: 15px; line-height: 1; }
+        .speak-btn.is-speaking {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: #fff;
+            animation: speak-pulse 1s ease-in-out infinite;
+        }
+        @keyframes speak-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(114, 134, 109, .45); }
+            50% { box-shadow: 0 0 0 6px rgba(114, 134, 109, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) { .speak-btn.is-speaking { animation: none; } }
+
+        .variant-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .variant-actions .speak-btn { margin-top: 0; }
+
+        .speech-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+        .speed-toggle {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            min-height: 32px;
+            cursor: pointer;
+        }
+        .speed-toggle[aria-pressed="true"] { background: var(--sage-light); border-color: var(--sage); color: var(--sage-dark); }
+        .speed-toggle:disabled { opacity: .45; cursor: default; }
+        .speech-unsupported { margin: 0; font-size: 12px; color: var(--danger); }
+
+        .hint {
+            margin: 16px 0 0;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #F3F5EE;
+            color: #5C6555;
+            font-size: 13px;
+        }
+        .hint strong { color: var(--sage-dark); }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            padding: 10px 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .nav-btn:hover { background: #F4F6EF; }
+        .nav-btn[disabled] { opacity: .4; cursor: default; }
+
+        .grade { display: flex; gap: 8px; }
+        .grade button {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .grade button.on-easy { border-color: var(--sage); background: var(--sage-light); color: var(--sage-dark); font-weight: 700; }
+        .grade button.on-hard { border-color: #D8B4A8; background: #F7ECE7; color: var(--danger); font-weight: 700; }
+
+        /* ---------- quiz ---------- */
+        .quiz { margin-top: 34px; }
+        .section-title { margin: 0 0 4px; font-size: 22px; letter-spacing: -.5px; }
+        .section-sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+        .quiz-list { display: grid; gap: 14px; }
+        .question {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+        }
+        .q-sentence { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+        .q-sentence .blank { color: var(--sage); }
+        .q-options { display: grid; gap: 8px; }
+        @media (min-width: 700px) { .q-options { grid-template-columns: 1fr 1fr; } }
+
+        .option {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #FCFCF9;
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .option:hover { border-color: var(--sage); }
+        .option.correct { border-color: var(--sage); background: var(--sage-light); color: var(--sage-dark); font-weight: 700; }
+        .option.wrong { border-color: #D8B4A8; background: #F7ECE7; color: var(--danger); }
+        .option[disabled] { cursor: default; }
+
+        .feedback { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+        .feedback.correct { color: var(--sage-dark); }
+        .feedback.wrong { color: var(--danger); }
+
+        .score {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            background: var(--sage-light);
+            color: var(--sage-dark);
+            font-weight: 700;
+        }
+
+        .empty { padding: 30px; text-align: center; color: var(--muted); }
+        [hidden] { display: none !important; }
+
+        .footnote { margin: 26px 0 0; color: var(--muted); font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <a class="back-link" href="/english">← English Study Box</a>
+    <div class="brand">Lingua <span>Space.</span> · Word Packs</div>
+</header>
+
+<main class="wrap">
+    <header>
+        <div class="eyebrow">CONFUSING WORDS</div>
+        <h1>헷갈리는 단어 팩</h1>
+        <p class="lead">철자는 같아도 발음과 뜻이 다른 단어를 한 장의 카드로 비교하고, 듣고 따라 말하고, 5문항으로 확인해요.</p>
+        <div class="stats">
+            <span class="pill" id="statCards">카드 0장</span>
+            <span class="pill" id="statQuiz">퀴즈 0문항</span>
+            <span class="pill">발음 재생 · 무료 (브라우저 음성)</span>
+        </div>
+    </header>
+
+    <nav class="pack-tabs" id="packTabs" aria-label="단어 팩 선택"></nav>
+
+    <div class="speech-tools" id="speechTools"></div>
+
+    <section class="stage" id="stage" aria-live="polite">
+        <div class="empty">단어 팩을 불러오는 중…</div>
+    </section>
+
+    <section class="quiz" id="quizSection" hidden>
+        <h2 class="section-title">확인 퀴즈</h2>
+        <p class="section-sub">빈칸에 알맞은 쪽을 골라 보세요. 정답을 고르면 해설이 나옵니다.</p>
+        <div class="quiz-list" id="quizList"></div>
+        <div class="score" id="score" hidden></div>
+    </section>
+
+    <p class="footnote">발음은 브라우저에 내장된 음성 합성(Web Speech API)으로 재생됩니다. 기기와 브라우저에 따라 영어 음성의 억양이 조금 다를 수 있어요.</p>
+</main>
+
+<script src="/js/net.js"></script>
+<script src="/js/speech.js"></script>
+<script>
+    const API = "/api/word-packs";
+    const STORE_KEY = "lingua-space-word-pack-progress";
+
+    const state = {
+        packs: [],
+        pack: null,
+        index: 0,
+        progress: loadProgress(),
+        answered: {},
+        voice: null
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+    }
+
+    // ---------- local progress (no login, no server storage) ----------
+
+    function loadProgress() {
+        try {
+            const raw = localStorage.getItem(STORE_KEY);
+            return raw ? JSON.parse(raw) : {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function saveProgress() {
+        try {
+            localStorage.setItem(STORE_KEY, JSON.stringify(state.progress));
+        } catch (error) {
+            /* private mode: progress just stays for this visit */
+        }
+    }
+
+    function markOf(packId, cardId) {
+        return (state.progress[packId] || {})[cardId] || "";
+    }
+
+    function setMark(packId, cardId, mark) {
+        const pack = { ...(state.progress[packId] || {}) };
+        if (pack[cardId] === mark) delete pack[cardId];
+        else pack[cardId] = mark;
+        state.progress[packId] = pack;
+        saveProgress();
+        renderStage();
+    }
+
+    // ---------- speech (shared module: /js/speech.js, zero cost) ----------
+
+    (function initSpeechTools() {
+        const tools = $("speechTools");
+        tools.appendChild(LinguaSpeech.toggle());
+        const notice = LinguaSpeech.unsupportedNotice();
+        if (notice) tools.appendChild(notice);
+    })();
+
+    // Never fail quietly: if the device refuses to speak, say so next to the toggle.
+    document.addEventListener("lingua:speech-error", () => {
+        const tools = $("speechTools");
+        if (tools.querySelector(".speech-unsupported")) return;
+        tools.appendChild(el("p", "speech-unsupported", "이 기기에서 음성을 재생하지 못했어요. 음성 설정을 확인하거나 다른 브라우저에서 열어 주세요."));
+    });
+
+    // ---------- data ----------
+
+    async function fetchJson(url) {
+        const response = await LSNet.track(fetch(url, { headers: { "Accept": "application/json" } }));
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+    }
+
+    async function boot() {
+        try {
+            state.packs = await fetchJson(API);
+        } catch (error) {
+            $("stage").replaceChildren(el("div", "empty", "단어 팩을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요."));
+            return;
+        }
+        if (!state.packs.length) {
+            $("stage").replaceChildren(el("div", "empty", "아직 등록된 단어 팩이 없습니다."));
+            return;
+        }
+        renderTabs();
+        await openPack(state.packs[0].id);
+    }
+
+    function renderTabs() {
+        const tabs = $("packTabs");
+        tabs.replaceChildren();
+        if (state.packs.length < 2) return;
+        state.packs.forEach(pack => {
+            const tab = el("button", "pack-tab" + (state.pack && state.pack.id === pack.id ? " active" : ""), pack.name);
+            tab.type = "button";
+            tab.addEventListener("click", () => openPack(pack.id));
+            tabs.appendChild(tab);
+        });
+    }
+
+    async function openPack(id) {
+        try {
+            state.pack = await fetchJson(API + "/" + encodeURIComponent(id));
+        } catch (error) {
+            $("stage").replaceChildren(el("div", "empty", "단어 팩을 열지 못했어요."));
+            return;
+        }
+        state.index = 0;
+        state.answered = {};
+        renderTabs();
+        $("statCards").textContent = "카드 " + state.pack.cards.length + "장";
+        $("statQuiz").textContent = "퀴즈 " + state.pack.quiz.length + "문항";
+        renderStage();
+        renderQuiz();
+    }
+
+    // ---------- card stage ----------
+
+    function renderStage() {
+        const pack = state.pack;
+        if (!pack) return;
+        const card = pack.cards[state.index];
+        const total = pack.cards.length;
+
+        const stage = $("stage");
+        stage.replaceChildren();
+
+        const head = el("div", "stage-head");
+        head.append(
+            el("div", "card-label", card.label),
+            el("div", "card-counter", (state.index + 1) + " / " + total)
+        );
+
+        const bar = el("div", "progress");
+        const fill = el("span");
+        fill.style.width = Math.round(((state.index + 1) / total) * 100) + "%";
+        bar.appendChild(fill);
+
+        const variants = el("div", "variants");
+        card.variants.forEach(variant => variants.appendChild(variantBlock(pack.id, card.id, variant)));
+
+        const hint = el("p", "hint");
+        hint.append(el("strong", "", "발음 포인트 "), document.createTextNode(card.hint));
+
+        const controls = el("div", "controls");
+        const prev = el("button", "nav-btn", "← 이전 카드");
+        prev.type = "button";
+        prev.disabled = state.index === 0;
+        prev.addEventListener("click", () => go(-1));
+
+        const next = el("button", "nav-btn", "다음 카드 →");
+        next.type = "button";
+        next.disabled = state.index === total - 1;
+        next.addEventListener("click", () => go(1));
+
+        const grade = el("div", "grade");
+        const mark = markOf(pack.id, card.id);
+        const easy = el("button", mark === "easy" ? "on-easy" : "", mark === "easy" ? "✓ 외웠어요" : "외웠어요");
+        easy.type = "button";
+        easy.addEventListener("click", () => setMark(pack.id, card.id, "easy"));
+        const hard = el("button", mark === "hard" ? "on-hard" : "", mark === "hard" ? "✎ 어려워요" : "어려워요");
+        hard.type = "button";
+        hard.addEventListener("click", () => setMark(pack.id, card.id, "hard"));
+        grade.append(easy, hard);
+
+        controls.append(prev, grade, next);
+        stage.append(head, bar, variants, hint, controls);
+    }
+
+    function variantBlock(packId, cardId, variant) {
+        const block = el("div", "variant");
+        block.append(
+            el("div", "spelling", variant.spelling),
+            el("div", "ipa", variant.ipa)
+        );
+
+        const meta = el("div", "meta");
+        meta.append(el("span", "pos", variant.pos), el("span", "meaning", variant.meaning));
+
+        const example = el("p", "example", variant.example);
+        const exampleKo = el("p", "example-ko", variant.exampleKo);
+
+        const actions = el("div", "variant-actions");
+        actions.appendChild(LinguaSpeech.button(variant.speak || variant.spelling, {
+            label: "발음 듣기",
+            ariaLabel: "발음 듣기: " + variant.spelling
+        }));
+        actions.appendChild(LinguaSpeech.button(variant.example, {
+            label: "예문 듣기",
+            className: "small",
+            ariaLabel: "예문 듣기: " + variant.example
+        }));
+
+        block.append(meta, example, exampleKo, actions);
+        return block;
+    }
+
+    function go(step) {
+        if (!state.pack) return;
+        const next = state.index + step;
+        if (next < 0 || next >= state.pack.cards.length) return;
+        state.index = next;
+        renderStage();
+        $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.addEventListener("keydown", event => {
+        if (event.target.matches("input, textarea")) return;
+        if (event.key === "ArrowLeft") go(-1);
+        if (event.key === "ArrowRight") go(1);
+    });
+
+    // Simple horizontal swipe on touch screens
+    let touchStartX = null;
+    $("stage").addEventListener("touchstart", event => {
+        touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    $("stage").addEventListener("touchend", event => {
+        if (touchStartX === null) return;
+        const delta = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(delta) > 60) go(delta < 0 ? 1 : -1);
+        touchStartX = null;
+    }, { passive: true });
+
+    // ---------- quiz ----------
+
+    function renderQuiz() {
+        const pack = state.pack;
+        const list = $("quizList");
+        list.replaceChildren();
+        $("quizSection").hidden = !pack.quiz.length;
+        $("score").hidden = true;
+        if (!pack.quiz.length) return;
+
+        pack.quiz.forEach((item, questionIndex) => {
+            const box = el("div", "question");
+
+            const sentence = el("p", "q-sentence");
+            const parts = item.sentence.split("___");
+            sentence.append(document.createTextNode(parts[0] || ""));
+            sentence.appendChild(el("span", "blank", "______"));
+            sentence.append(document.createTextNode(parts.slice(1).join("___")));
+
+            const options = el("div", "q-options");
+            item.options.forEach((label, optionIndex) => {
+                const button = el("button", "option", label);
+                button.type = "button";
+                button.addEventListener("click", () => answer(questionIndex, optionIndex, box, options));
+                options.appendChild(button);
+            });
+
+            const feedback = el("p", "feedback");
+            feedback.hidden = true;
+
+            box.append(sentence, options, feedback);
+            list.appendChild(box);
+        });
+    }
+
+    function answer(questionIndex, optionIndex, box, options) {
+        const item = state.pack.quiz[questionIndex];
+        if (state.answered[questionIndex] !== undefined) return;
+        state.answered[questionIndex] = optionIndex;
+
+        [...options.children].forEach((button, index) => {
+            button.disabled = true;
+            if (index === item.answer) button.classList.add("correct");
+            else if (index === optionIndex) button.classList.add("wrong");
+        });
+
+        const feedback = box.querySelector(".feedback");
+        const correct = optionIndex === item.answer;
+        feedback.textContent = (correct ? "정답! " : "다시 볼 부분: ") + item.explanation;
+        feedback.classList.add(correct ? "correct" : "wrong");
+        feedback.hidden = false;
+
+        if (Object.keys(state.answered).length === state.pack.quiz.length) {
+            const hit = state.pack.quiz.filter((q, i) => state.answered[i] === q.answer).length;
+            const score = $("score");
+            score.textContent = "5문항 중 " + hit + "문항 정답 (" + Math.round((hit / state.pack.quiz.length) * 100) + "점)";
+            score.hidden = false;
+        }
+    }
+
+    boot();
+</script>
+</body>
+</html>

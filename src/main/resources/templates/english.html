@@ -117,6 +117,33 @@
 
         .count-pill strong { color: var(--text); }
 
+        /* Entry point to the confusing-words pack page */
+        .pack-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            color: inherit;
+            text-decoration: none;
+        }
+        .pack-banner:hover { border-color: var(--sage); background: #FCFCF9; }
+        .pack-banner-label {
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--sage-light);
+            color: var(--sage-dark);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .6px;
+        }
+        .pack-banner-text { flex: 1; font-size: 14px; color: var(--muted); }
+        .pack-banner-text strong { color: var(--text); }
+        .pack-banner-arrow { color: var(--sage-dark); font-weight: 700; }
+
         /* Section tabs: horizontal scroll on phones, full row on desktop */
         .tabs {
             position: sticky;
@@ -230,6 +257,7 @@
         .back-link { display: inline-flex; align-items: center; gap: 6px; }
         .btn.small { padding: 6px 10px; min-height: 34px; font-size: 13px; }
         .btn:disabled { opacity: .5; cursor: default; }
+        .btn[hidden] { display: none; }
 
         .toolbar {
             display: grid;
@@ -262,7 +290,120 @@
 
         .item-sub { color: var(--muted); font-size: 13px; }
         .item-meaning { margin: 8px 0 0; font-size: 14px; }
+
+        /* 뿌리 뜻 (core meaning) — shown only when the word has one */
+        .item-core {
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin: 8px 0 0;
+            padding: 7px 10px;
+            border-left: 3px solid var(--sage);
+            border-radius: 0 8px 8px 0;
+            background: #F5F2E9;
+            font-size: 14px;
+            font-weight: 700;
+            color: #5A5238;
+        }
+
+        .item-core .core-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            color: #7A6A46;
+            background: #EBE3D2;
+            border-radius: 999px;
+            padding: 1px 8px;
+            flex: none;
+        }
         .item-example { margin: 8px 0 0; font-size: 14px; color: #4a5246; }
+
+        /* ---------- pronunciation (browser speech, free) ---------- */
+        .word-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .word-line .item-word { flex: 1 1 auto; min-width: 0; }
+
+        .speak-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid var(--sage);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--sage-dark);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 10px;
+            min-height: 34px;
+            min-width: 34px;
+            cursor: pointer;
+            flex: none;
+        }
+
+        .speak-btn:hover { background: var(--sage-light); }
+        .speak-btn:focus-visible, .speed-toggle:focus-visible {
+            outline: 2px solid var(--sage);
+            outline-offset: 2px;
+        }
+        .speak-btn:disabled { opacity: .4; cursor: default; }
+        .speak-btn .speak-icon { font-size: 15px; line-height: 1; }
+        .speak-btn.small { min-height: 30px; padding: 4px 9px; font-size: 12px; }
+
+        .speak-btn.is-speaking {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: #fff;
+            animation: speak-pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes speak-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(114, 134, 109, .45); }
+            50% { box-shadow: 0 0 0 6px rgba(114, 134, 109, 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .speak-btn.is-speaking { animation: none; }
+        }
+
+        .example-line { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+        .example-line .example-text { flex: 1 1 220px; min-width: 0; }
+        .example-en { margin: 0; font-size: 14px; color: #4a5246; }
+        .example-text .item-sub { margin: 2px 0 0; }
+
+        .speech-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .speed-toggle {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #FFFFFF;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 11px;
+            min-height: 30px;
+            cursor: pointer;
+        }
+
+        .speed-toggle[aria-pressed="true"] {
+            background: var(--sage-light);
+            border-color: var(--sage);
+            color: var(--sage-dark);
+        }
+
+        .speed-toggle:disabled { opacity: .4; cursor: default; }
+
+        .speech-unsupported {
+            margin: 6px 0 0;
+            font-size: 12px;
+            color: var(--danger);
+        }
+
+        .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .card-head h2 { margin: 0; }
+
+        .fc-speak-row { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+        .fc-actions { display: flex; justify-content: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
         .item-example span { display: block; color: var(--muted); font-size: 13px; }
         .item-note { margin: 8px 0 0; font-size: 13px; color: var(--muted); white-space: pre-wrap; }
         .memo-body { margin: 8px 0 0; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
@@ -357,6 +498,17 @@
         .fc-example { white-space: pre-line; }
         .flashcard.revealed .fc-back { display: block; }
         .fc-back .fc-meaning { font-size: 18px; margin: 0 0 6px; }
+        .fc-back .fc-core {
+            display: inline-block;
+            margin: 0 0 8px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: #F5F2E9;
+            color: #5A5238;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .fc-back .fc-core[hidden] { display: none; }
         .fc-back .fc-example { font-size: 14px; color: #4a5246; margin: 0; }
 
         .practice-status { color: var(--muted); font-size: 13px; text-align: center; margin: 10px 0 0; }
@@ -418,6 +570,11 @@
             <span class="count-pill"><strong id="countMemos">0</strong> memos</span>
             <span class="count-pill"><strong id="countExpressions">0</strong> expressions</span>
         </div>
+        <a class="pack-banner" href="/word-packs">
+            <span class="pack-banner-label">NEW</span>
+            <span class="pack-banner-text"><strong>헷갈리는 단어 팩 ①</strong> — 강세가 바뀌면 뜻이 바뀌는 단어 8쌍, 카드로 보고 듣고 퀴즈로 확인</span>
+            <span class="pack-banner-arrow" aria-hidden="true">→</span>
+        </a>
     </section>
 
     <nav class="tabs" role="tablist" aria-label="English study sections">
@@ -448,6 +605,10 @@
                         <label for="wordMeaning">Meaning (in Korean or English) *</label>
                         <input id="wordMeaning" maxlength="300" placeholder="e.g. 잠깐 쉬다">
                     </div>
+                    <div class="field full">
+                        <label for="wordCore">Core meaning — 뿌리 뜻 (optional)</label>
+                        <input id="wordCore" maxlength="200" placeholder="e.g. 갖다 대다 (fold toward)">
+                    </div>
                     <div class="field">
                         <label for="wordCategoryInput">Category</label>
                         <input id="wordCategoryInput" maxlength="40" list="categoryList" placeholder="e.g. Travel">
@@ -474,7 +635,10 @@
             </form>
 
             <div class="card">
-                <h2>Your words</h2>
+                <div class="card-head">
+                    <h2>Your words</h2>
+                    <div class="speech-tools" id="wordSpeechTools"></div>
+                </div>
                 <p class="hint" id="wordCount">Loading…</p>
                 <div class="toolbar">
                     <input type="search" id="wordSearch" placeholder="Search words, meanings, examples" aria-label="Search words">
@@ -541,7 +705,9 @@
                     <div class="flashcard" id="flashCard" role="button" tabindex="0" aria-label="Show meaning">
                         <p class="fc-word" id="fcWord">Add words to start practicing</p>
                         <p class="fc-pron" id="fcPron"></p>
+                        <div class="fc-speak-row" id="fcSpeakRow"></div>
                         <div class="fc-back">
+                            <p class="fc-core" id="fcCore" hidden></p>
                             <p class="fc-meaning" id="fcMeaning"></p>
                             <p class="fc-example" id="fcExample"></p>
                         </div>
@@ -619,6 +785,7 @@
 <div class="notice" id="notice" role="status" hidden></div>
 
 <script src="/js/net.js"></script>
+<script src="/js/speech.js"></script>
 <script>
     const API = "/api/english";
 
@@ -782,6 +949,7 @@
             word: $("wordInput").value,
             pronunciation: $("wordPron").value,
             meaning: $("wordMeaning").value,
+            core: $("wordCore").value,
             category: $("wordCategoryInput").value,
             example: $("wordExample").value,
             exampleTranslation: $("wordExampleTr").value,
@@ -835,18 +1003,23 @@
         const item = el("article", "item");
         const head = el("div", "item-head");
         const titleBox = el("div");
-        titleBox.appendChild(el("h3", "item-word", w.word));
+        const titleLine = el("div", "word-line");
+        titleLine.appendChild(el("h3", "item-word", w.word));
+        titleLine.appendChild(LinguaSpeech.button(w.word, { ariaLabel: "발음 듣기: " + w.word }));
+        titleBox.appendChild(titleLine);
         if (w.pronunciation) titleBox.appendChild(el("div", "item-sub", w.pronunciation));
         head.appendChild(titleBox);
         head.appendChild(el("span", "chip" + (w.learned ? " done" : ""), w.learned ? "Learned" : "Learning"));
         item.appendChild(head);
 
-        item.appendChild(el("p", "item-meaning", w.meaning));
-        if (w.example) {
-            const ex = el("p", "item-example", w.example);
-            if (w.exampleTranslation) ex.appendChild(el("span", "", w.exampleTranslation));
-            item.appendChild(ex);
+        if (w.core) {
+            const core = el("p", "item-core");
+            core.append(el("span", "core-tag", "핵심"), el("span", "", w.core));
+            item.appendChild(core);
         }
+
+        item.appendChild(el("p", "item-meaning", w.meaning));
+        if (w.example) item.appendChild(exampleLine(w.example, w.exampleTranslation));
         if (w.note) item.appendChild(el("p", "item-note", w.note));
         if (w.category) {
             const meta = el("div", "item-sub");
@@ -883,9 +1056,19 @@
         return item;
     }
 
+    // A word's example sentence with its translation and a sentence-level listen button.
+    function exampleLine(example, translation) {
+        const box = el("div", "item-example example-line");
+        const text = el("div", "example-text");
+        text.appendChild(el("p", "example-en", example));
+        if (translation) text.appendChild(el("p", "item-sub", translation));
+        box.append(text, LinguaSpeech.button(example, { label: "예문", className: "small", ariaLabel: "예문 듣기: " + example }));
+        return box;
+    }
+
     function wordFields(w) {
         return {
-            word: w.word, pronunciation: w.pronunciation, meaning: w.meaning,
+            word: w.word, pronunciation: w.pronunciation, meaning: w.meaning, core: w.core,
             example: w.example, exampleTranslation: w.exampleTranslation,
             note: w.note, category: w.category
         };
@@ -896,6 +1079,7 @@
         $("wordInput").value = w.word || "";
         $("wordPron").value = w.pronunciation || "";
         $("wordMeaning").value = w.meaning || "";
+        $("wordCore").value = w.core || "";
         $("wordCategoryInput").value = w.category || "";
         $("wordExample").value = w.example || "";
         $("wordExampleTr").value = w.exampleTranslation || "";
@@ -1079,11 +1263,14 @@
         filtered.forEach(x => {
             const item = el("article", "item");
             const head = el("div", "item-head");
-            head.appendChild(el("h3", "item-word", x.expression));
+            const titleLine = el("div", "word-line");
+            titleLine.appendChild(el("h3", "item-word", x.expression));
+            titleLine.appendChild(LinguaSpeech.button(x.expression, { ariaLabel: "발음 듣기: " + x.expression }));
+            head.appendChild(titleLine);
             if (x.tag) head.appendChild(el("span", "chip", x.tag));
             item.appendChild(head);
             if (x.meaning) item.appendChild(el("p", "item-meaning", x.meaning));
-            if (x.example) item.appendChild(el("p", "item-example", x.example));
+            if (x.example) item.appendChild(exampleLine(x.example));
 
             const actions = el("div", "item-actions");
             const edit = btn("Edit", "pencil", "btn small");
@@ -1178,6 +1365,9 @@
         if (pool.length === 0) {
             $("fcWord").textContent = "Add words to start practicing";
             $("fcPron").textContent = "";
+            $("fcSpeakRow").replaceChildren();
+            $("fcCore").hidden = true;
+            $("fcCore").textContent = "";
             card.classList.remove("revealed");
             $("fcStatus").textContent = "";
             return;
@@ -1186,12 +1376,32 @@
         const w = pool[state.flashIndex];
         $("fcWord").textContent = w.word;
         $("fcPron").textContent = w.pronunciation || "";
+        renderFlashSpeak(w);
         $("fcMeaning").textContent = w.meaning;
+        const core = $("fcCore");
+        if (w.core) {
+            core.textContent = "핵심: " + w.core;
+            core.hidden = false;
+        } else {
+            core.textContent = "";
+            core.hidden = true;
+        }
         $("fcExample").textContent = w.example ? `${w.example}${w.exampleTranslation ? "\n" + w.exampleTranslation : ""}` : "";
         card.classList.toggle("revealed", state.flashRevealed);
         $("fcStatus").textContent = state.flashRevealed
             ? `${state.flashIndex + 1} of ${pool.length}`
             : `${state.flashIndex + 1} of ${pool.length} · Tap the card to see the meaning.`;
+    }
+
+    function renderFlashSpeak(w) {
+        const row = $("fcSpeakRow");
+        row.replaceChildren();
+        row.appendChild(LinguaSpeech.button(w.word, { label: "발음", ariaLabel: "발음 듣기: " + w.word }));
+        if (w.example) {
+            row.appendChild(LinguaSpeech.button(w.example, {
+                label: "예문", className: "small", ariaLabel: "예문 듣기: " + w.example
+            }));
+        }
     }
 
     function flipFlash() {
@@ -1299,6 +1509,19 @@
 
     document.querySelectorAll("[data-mode]").forEach(button => {
         button.addEventListener("click", () => setPracticeMode(button.dataset.mode));
+    });
+
+    // ---------- speech tools (speed toggle + unsupported notice) ----------
+
+    (function initSpeechTools() {
+        const tools = $("wordSpeechTools");
+        tools.appendChild(LinguaSpeech.toggle());
+        const notice = LinguaSpeech.unsupportedNotice();
+        if (notice) tools.appendChild(notice);
+    })();
+
+    document.addEventListener("lingua:speech-error", () => {
+        showNotice("이 기기에서 음성을 재생하지 못했어요. 음성 설정을 확인하거나 다른 브라우저에서 열어 주세요.");
     });
 
     // ---------- start ----------
