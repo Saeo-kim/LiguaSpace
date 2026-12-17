@@ -36,7 +36,7 @@ public class EnglishStudyController {
         requireText(request.meaning(), "뜻은 필수입니다.");
         return words.save(new EnglishWord(
                 clean(request.word()), clean(request.pronunciation()), clean(request.meaning()),
-                clean(request.example()), clean(request.exampleTranslation()),
+                clean(request.core()), clean(request.example()), clean(request.exampleTranslation()),
                 clean(request.note()), clean(request.category())));
     }
 
@@ -46,7 +46,7 @@ public class EnglishStudyController {
         requireText(request.meaning(), "뜻은 필수입니다.");
         EnglishWord word = words.findById(id).orElseThrow(() -> notFound("단어를 찾을 수 없습니다."));
         word.apply(clean(request.word()), clean(request.pronunciation()), clean(request.meaning()),
-                clean(request.example()), clean(request.exampleTranslation()),
+                clean(request.core()), clean(request.example()), clean(request.exampleTranslation()),
                 clean(request.note()), clean(request.category()));
         if (request.learned() != null) {
             word.setLearned(request.learned());
@@ -141,8 +141,9 @@ public class EnglishStudyController {
         return new ResponseStatusException(HttpStatus.NOT_FOUND, message);
     }
 
-    public record WordRequest(String word, String pronunciation, String meaning, String example,
-                              String exampleTranslation, String note, String category, Boolean learned) {
+    public record WordRequest(String word, String pronunciation, String meaning, String core,
+                              String example, String exampleTranslation, String note, String category,
+                              Boolean learned) {
     }
 
     public record MemoRequest(String title, String body) {
