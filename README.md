@@ -37,14 +37,16 @@ JSON, 발음은 브라우저 내장 Web Speech API를 써서 **운영 비용이 
 ### 헷갈리는 단어 팩 (`/word-packs`) — 2026-12 추가
 - **8쌍 16단어**: résumé/resume, record, present, object, contract, content, desert/dessert, affect/effect
 - 카드 한 장에 두 가지 읽기의 **철자 · IPA · 품사 · 뜻 · 예문 · 예문 해석**을 함께 표시
-- **발음 듣기**: 브라우저 `SpeechSynthesis`(en-US 음성) — 서버 비용 없음, API 키 없음
+- **발음 듣기**: 브라우저 `SpeechSynthesis`(en-US 음성) — 서버 비용 없음, API 키 없음. 단어와 예문을 따로 읽고, 속도 토글(보통/느리게) 제공
 - **외웠어요 / 어려워요** 표시는 `localStorage`에 저장 (로그인·DB 불필요)
 - **확인 퀴즈 5문항**: 정답/오답 표시 + 해설 + 총점
 - 키보드 ←/→, 모바일 스와이프로 카드 넘기기
 - 데이터는 `src/main/resources/data/word-packs.json` — 팩을 추가하려면 JSON만 늘리면 됨
 
 ### English Study Box (`/english`)
-- 단어 CRUD (단어·발음·뜻·카테고리·예문·예문 해석·메모·학습 여부)
+- 단어 CRUD (단어·발음·뜻·뿌리 뜻·카테고리·예문·예문 해석·메모·학습 여부)
+- **발음 듣기**: 단어와 예문 옆 🔊 버튼 — 브라우저 음성으로 읽어 주고, 속도(보통/느리게)는 한 번만 정하면 모든 화면에 적용 (무료, API 키 없음)
+- **뿌리 뜻(core meaning)**: `apply` 하나가 지원·적용·바르다로 갈라지는 이유처럼, 단어의 중심 뜻을 한 줄로 적어 두면 카드에 `핵심: 갖다 대다`로 표시 (적어 둔 단어만)
 - 빠른 메모 CRUD, 표현(expression) CRUD와 태그 필터
 - **플래시카드 연습**(못 외운 단어 우선)과 **철자 연습**(점수 집계)
 - 검색·상태(학습/미학습)·카테고리 필터
@@ -111,13 +113,14 @@ docker compose up -d --build
 ```bash
 ./gradlew test
 ```
-현재 **10개 통과** (테스트 전용 H2 인메모리 DB 사용, 환경변수 불필요):
+현재 **12개 통과** (테스트 전용 H2 인메모리 DB 사용, 환경변수 불필요):
 
 | 테스트 | 개수 | 확인 내용 |
 | --- | --- | --- |
 | `LinguaSpaceApplicationTests` | 1 | 애플리케이션 컨텍스트 기동 |
 | `WordPackServiceTest` | 5 | 팩 로드, 요약 카운트(8카드/5문항), 카드마다 2개 이상 변형, 퀴즈 정답 인덱스 유효성, 파일 없을 때 실패 |
 | `WordPackControllerTest` | 4 | `/word-packs` 200, `/api/word-packs` 요약, 팩 상세, 없는 팩 404 |
+| `EnglishWordCoreTest` | 2 | 뿌리 뜻(core)을 담아 저장하면 그대로 돌아옴, core 없는 단어도 저장됨 |
 
 ## 7. 배포
 
