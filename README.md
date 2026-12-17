@@ -13,6 +13,10 @@ JSON, 발음은 브라우저 내장 Web Speech API를 써서 **운영 비용이 
 
 ![헷갈리는 단어 팩 카드](docs/screenshots/confusing-words-card.png)
 
+**단어 글 모음** · 비교한 단어들을 글로도 정리해 두었습니다 → [blog.naver.com/gringang](https://blog.naver.com/gringang)
+
+**Word notes** · The word comparisons are also written up as short posts (Korean) → [blog.naver.com/gringang](https://blog.naver.com/gringang)
+
 ---
 
 ## 1. 무엇을 하는 앱인가
