@@ -184,6 +184,57 @@
         .speak[disabled] { opacity: .45; cursor: default; }
         .speak .wave { font-size: 15px; }
 
+        /* shared speech buttons (/js/speech.js) */
+        .speak-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--sage);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--sage-dark);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 13px;
+            min-height: 36px;
+            cursor: pointer;
+        }
+        .speak-btn:hover { background: var(--sage-light); }
+        .speak-btn:disabled { opacity: .45; cursor: default; }
+        .speak-btn:focus-visible, .speed-toggle:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+        .speak-btn.small { min-height: 30px; padding: 5px 11px; font-size: 12px; }
+        .speak-btn .speak-icon { font-size: 15px; line-height: 1; }
+        .speak-btn.is-speaking {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: #fff;
+            animation: speak-pulse 1s ease-in-out infinite;
+        }
+        @keyframes speak-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(114, 134, 109, .45); }
+            50% { box-shadow: 0 0 0 6px rgba(114, 134, 109, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) { .speak-btn.is-speaking { animation: none; } }
+
+        .variant-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .variant-actions .speak-btn { margin-top: 0; }
+
+        .speech-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+        .speed-toggle {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            min-height: 32px;
+            cursor: pointer;
+        }
+        .speed-toggle[aria-pressed="true"] { background: var(--sage-light); border-color: var(--sage); color: var(--sage-dark); }
+        .speed-toggle:disabled { opacity: .45; cursor: default; }
+        .speech-unsupported { margin: 0; font-size: 12px; color: var(--danger); }
+
         .hint {
             margin: 16px 0 0;
             padding: 12px 14px;
@@ -296,6 +347,8 @@
 
     <nav class="pack-tabs" id="packTabs" aria-label="단어 팩 선택"></nav>
 
+    <div class="speech-tools" id="speechTools"></div>
+
     <section class="stage" id="stage" aria-live="polite">
         <div class="empty">단어 팩을 불러오는 중…</div>
     </section>
@@ -311,6 +364,7 @@
 </main>
 
 <script src="/js/net.js"></script>
+<script src="/js/speech.js"></script>
 <script>
     const API = "/api/word-packs";
     const STORE_KEY = "lingua-space-word-pack-progress";
@@ -321,7 +375,6 @@
         index: 0,
         progress: loadProgress(),
         answered: {},
-        speaking: false,
         voice: null
     };
 
@@ -366,34 +419,21 @@
         renderStage();
     }
 
-    // ---------- speech ----------
+    // ---------- speech (shared module: /js/speech.js, zero cost) ----------
 
-    function pickVoice() {
-        if (!("speechSynthesis" in window)) return null;
-        const voices = window.speechSynthesis.getVoices();
-        if (!voices.length) return null;
-        return voices.find(v => v.lang === "en-US" && v.localService) ||
-               voices.find(v => v.lang === "en-US") ||
-               voices.find(v => v.lang.startsWith("en")) ||
-               null;
-    }
+    (function initSpeechTools() {
+        const tools = $("speechTools");
+        tools.appendChild(LinguaSpeech.toggle());
+        const notice = LinguaSpeech.unsupportedNotice();
+        if (notice) tools.appendChild(notice);
+    })();
 
-    if ("speechSynthesis" in window) {
-        state.voice = pickVoice();
-        window.speechSynthesis.addEventListener("voiceschanged", () => {
-            state.voice = pickVoice();
-        });
-    }
-
-    function speak(text) {
-        if (!("speechSynthesis" in window)) return;
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = "en-US";
-        utterance.rate = 0.9;
-        if (state.voice) utterance.voice = state.voice;
-        window.speechSynthesis.speak(utterance);
-    }
+    // Never fail quietly: if the device refuses to speak, say so next to the toggle.
+    document.addEventListener("lingua:speech-error", () => {
+        const tools = $("speechTools");
+        if (tools.querySelector(".speech-unsupported")) return;
+        tools.appendChild(el("p", "speech-unsupported", "이 기기에서 음성을 재생하지 못했어요. 음성 설정을 확인하거나 다른 브라우저에서 열어 주세요."));
+    });
 
     // ---------- data ----------
 
@@ -512,16 +552,18 @@
         const example = el("p", "example", variant.example);
         const exampleKo = el("p", "example-ko", variant.exampleKo);
 
-        const button = el("button", "speak");
-        button.type = "button";
-        button.append(el("span", "wave", "🔊"), el("span", "", "발음 듣기"));
-        if (!("speechSynthesis" in window)) {
-            button.disabled = true;
-            button.title = "이 브라우저는 음성 재생을 지원하지 않습니다.";
-        }
-        button.addEventListener("click", () => speak(variant.speak || variant.spelling));
+        const actions = el("div", "variant-actions");
+        actions.appendChild(LinguaSpeech.button(variant.speak || variant.spelling, {
+            label: "발음 듣기",
+            ariaLabel: "발음 듣기: " + variant.spelling
+        }));
+        actions.appendChild(LinguaSpeech.button(variant.example, {
+            label: "예문 듣기",
+            className: "small",
+            ariaLabel: "예문 듣기: " + variant.example
+        }));
 
-        block.append(meta, example, exampleKo, button);
+        block.append(meta, example, exampleKo, actions);
         return block;
     }
 

@@ -34,14 +34,16 @@ hosting cost.
 ### Confusing words packs (`/word-packs`) — added December 2026
 - **8 pairs, 16 readings**: résumé/resume, record, present, object, contract, content, desert/dessert, affect/effect
 - One card shows both readings with **spelling, IPA, part of speech, meaning, example and a Korean translation**
-- **Pronounce it**: browser `SpeechSynthesis` (en-US voice). No server cost, no API key
+- **Pronounce it**: browser `SpeechSynthesis` (en-US voice). No server cost, no API key. Reads the word and the example separately, with a speed toggle (normal / slow)
 - **Got it / Still hard** marks are kept in `localStorage`, so no login or database is involved
 - **Five-question quiz** with right/wrong feedback, an explanation per question and a final score
 - Keyboard ←/→ and mobile swipe to move between cards
 - Data lives in `src/main/resources/data/word-packs.json`; adding a pack means editing JSON
 
 ### English Study Box (`/english`)
-- Word CRUD (word, pronunciation, meaning, category, example, translation, note, learned flag)
+- Word CRUD (word, pronunciation, meaning, core meaning, category, example, translation, note, learned flag)
+- **Pronounce it**: a 🔊 button beside every word and example — the browser reads them aloud, and a speed setting (normal / slow) is chosen once and applies to every screen (free, no API key)
+- **Core meaning**: a word's meanings often grow from one central idea — `apply` covers "apply for a job", "apply the rules" and "apply the cream" because it means "to put against". Write that idea in one line and the card shows it as a short core-meaning line above the meaning (only for words that have one)
 - Quick memo CRUD and expression CRUD with tag filters
 - **Flashcard practice** (unlearned words first) and **spelling practice** with a running score
 - Search, status (learned/unlearned) and category filters
@@ -108,13 +110,14 @@ To build the image only: `docker build -t lingua-space .`
 ```bash
 ./gradlew test
 ```
-**10 tests, all passing** (in-memory H2 from the test profile, so no environment variables are needed):
+**12 tests, all passing** (in-memory H2 from the test profile, so no environment variables are needed):
 
 | Test | Count | What it checks |
 | --- | --- | --- |
 | `LinguaSpaceApplicationTests` | 1 | the application context starts |
 | `WordPackServiceTest` | 5 | pack loads, summary counts (8 cards / 5 quiz items), every card has at least two readings, quiz answers point at real options, a missing file fails loudly |
 | `WordPackControllerTest` | 4 | `/word-packs` returns 200, `/api/word-packs` summaries, one pack's detail, 404 for an unknown pack |
+| `EnglishWordCoreTest` | 2 | a word saved with a core meaning comes back with it; a word without a core meaning still saves |
 
 ## 7. Deployment
 

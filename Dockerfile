@@ -27,7 +27,8 @@ RUN chown -R app:app /app
 USER app
 EXPOSE 8080
 
-# SerialGC + C1-only keeps the heap and startup small on a 1-2 vCPU free VM.
-ENV JAVA_OPTS="-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:MaxRAMPercentage=60"
+# 512 MB free instances: pin the heap instead of letting the JVM size it from the host.
+# SerialGC + C1-only keeps startup small on 1-2 vCPU.
+ENV JAVA_OPTS="-Xmx320m -XX:MaxMetaspaceSize=160m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:MaxRAMPercentage=70"
 
 CMD ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
